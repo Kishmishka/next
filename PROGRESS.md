@@ -6,13 +6,14 @@
 
 ## Где мы сейчас
 
-- Урок: 0.2 — Окружение и первое приложение, не начат.
+- Урок: 1.1 — Страницы и макеты, не начат.
 - Шаг цикла: 1 — повторение.
-- Сделано: урок 0.1 пройден; профиль, договорённости и очередь повторения заполнены.
-- Следующее действие: повторение — 5 из 7 карточек со сроком 2026-12-11 (вперемешку), затем цель
-  урока 0.2 и вопрос «Предскажи»: что покажет `next build` для стартовой страницы — статическая она или
-  динамическая.
-- Обновлено: 2026-12-10.
+- Сделано: урок 0.2 пройден и закоммичен (2026-12-11): песочница `labs/playground`, `.mcp.json` с
+  `next-devtools-mcp`, две правки программы.
+- Следующее действие: проверить, что `next-devtools-mcp` подключён (запустить `npm run dev` в
+  `labs/playground`, вызвать `nextjs_index`); повторение — до 5 карточек, сначала просроченные 0.1-3 и
+  0.1-6; затем цель урока 1.1 и «Предскажи» про счётчик в layout при переходе `/posts/a` → `/posts/b`.
+- Обновлено: 2026-12-11.
 
 ## Профиль
 
@@ -20,13 +21,14 @@
 
 - Цели курса: пройти собеседование по Next.js (2026-12-10).
 - Время: 3–5 сессий в неделю по 60–90 минут (2026-12-10).
+- Подача: сжато; объяснение прозой на примере понятнее таблицы — таблица только дополнением (2026-12-11).
 
 | Область | Уровень | Режим подачи | Заметки |
 |---|---|---|---|
 | Асинхронный JS | уверенно | сначала задача | 0.1: верно — последовательные `await` против `Promise.all`, отказ в `Promise.all`, порядок микро- и макрозадач. Уточнено: конкурентность против параллельности, `allSettled`. |
-| React | есть опыт | сначала задача | 0.1: исправления знает (обновитель, очистка эффекта), механизмы объясняет неточно: «состояние асинхронно» вместо снимка рендера; `Suspense` срабатывает «на любой асинхронный запрос» — не знает, что эффект его не активирует. Следить на 2.1 и 5.3. |
+| React | есть опыт | сначала задача | 0.1: исправления знает (обновитель, очистка эффекта), механизмы объясняет неточно: «состояние асинхронно» вместо снимка рендера; `Suspense` срабатывает «на любой асинхронный запрос» — не знает, что эффект его не активирует. Следить на 2.1 и 5.3. 0.2: что `Suspense` не видит эффект — знает; `use`, кэш промиса и очередь обновителей сам не называет — объяснено. |
 | TypeScript | новичок | пример → пропуски → задача | 0.1: литеральные union и значения по умолчанию в деструктуризации знает; дженерики — нет (union вместо параметра типа); синтаксис необязательного свойства путает (`onClick: ?() => void`), значение по умолчанию при обязательном `variant`. |
-| Веб и HTTP (cookies, кэш, CDN) | новичок | пример → пропуски → задача | 0.1: `max-age` в общих чертах знает; условные запросы и 304, shared/private cache — нет; атрибуты cookies (`HttpOnly`, `Secure`, `SameSite`) — не знает. Важно для модулей 6, 9, 12. |
+| Веб и HTTP (cookies, кэш, CDN) | новичок | пример → пропуски → задача | 0.1: `max-age` в общих чертах знает; условные запросы и 304, shared/private cache — нет; атрибуты cookies (`HttpOnly`, `Secure`, `SameSite`) — не знает. Важно для модулей 6, 9, 12. 0.2: условный запрос и 304 — верно; `HttpOnly`/`SameSite=Lax` разобраны на сценариях XSS и CSRF, вопросы на понимание — верно. |
 | Рендеринг (CSR, SSR, SSG) | уверенно | сначала задача | 0.1: CSR/SSR/SSG/ISR и гидратацию объясняет верно. Уточнено: гидратация и у SSG; React присоединяется к существующему DOM, а не монтирует новый. Модель RSC и static shell — новое (модули 2, 4). |
 | БД и SQL | новичок | пример → пропуски → задача | 0.1: когда-то работал с Prisma и MySQL, «всё забыл»; `LEFT JOIN` + `GROUP BY` — не знает. Основу даём в 5.1. |
 | Git | есть опыт | сначала задача | 0.1: `merge` против `rebase` и опасность `rebase` в общей ветке — верно. |
@@ -43,11 +45,16 @@
 - Каждое приложение — отдельный npm-проект со своим `package.json`, без workspaces (2026-12-10).
 - Карточки формулируются как вопросы собеседования: «почему…», «что будет, если…», «чем X отличается
   от Y» — под цель курса (2026-12-10).
+- Поиск по документации делает Claude и подаёт найденное понятным языком, с путём к источнику; задач
+  «найди в документации» ученику не ставим, ступень 2 лестницы подсказок — Claude сам читает раздел и
+  объясняет нужную часть (2026-12-11).
 
 ## Окружение
 
 - Node 24.14.1, npm 11.10.1, pnpm и Docker установлены, git 2.47 (2026-12-10).
-- Next.js на 2026-12-10: `latest` — 16.5.1, `canary` — 16.6.0-canary.11.
+- Next.js на 2026-12-11: `latest` — 16.5.1, `canary` — 16.6.0-canary.12. В `labs/playground` — 16.5.1,
+  React 19.3.1.
+- `next-devtools-mcp` подключается через `.mcp.json` в корне репозитория (0.4.2 на 2026-12-11).
 - Локальная документация canary: `D:\next.js-canary\next.js-canary\docs`.
 - Репозиторий: https://github.com/Kishmishka/next.git, ветка `main`.
 
@@ -58,7 +65,7 @@
 | Урок | Тема | Статус | Дата |
 |---|---|---|---|
 | 0.1 | Знакомство и диагностика | [x] | 2026-12-10 |
-| 0.2 | Окружение и первое приложение | [ ] | |
+| 0.2 | Окружение и первое приложение | [x] | 2026-12-11 |
 | 1.1 | Страницы и макеты | [ ] | |
 | 1.2 | Динамические маршруты и навигация | [ ] | |
 | 1.3 | Организация проекта | [ ] | |
@@ -115,26 +122,48 @@
 
 | ID | Вопрос | Источник | Коробка | Повторить |
 |---|---|---|---|---|
-| 0.1-1 | Почему три `setCount(count + 1)` подряд в одном обработчике дают +1, а три `setCount(c => c + 1)` — +3? | https://react.dev/learn/state-as-a-snapshot, https://react.dev/learn/queueing-a-series-of-state-updates | 1 | 2026-12-11 |
-| 0.1-2 | Компонент загружает данные в `useEffect` и обёрнут в `<Suspense fallback>`. Покажется ли fallback? Что вообще активирует `Suspense`? | https://react.dev/reference/react/Suspense (Caveats; What activates a Suspense boundary) | 1 | 2026-12-11 |
+| 0.1-1 | Почему три `setCount(count + 1)` подряд в одном обработчике дают +1, а три `setCount(c => c + 1)` — +3? | https://react.dev/learn/state-as-a-snapshot, https://react.dev/learn/queueing-a-series-of-state-updates | 1 | 2026-12-12 |
+| 0.1-2 | Компонент загружает данные в `useEffect` и обёрнут в `<Suspense fallback>`. Покажется ли fallback? Что вообще активирует `Suspense`? | https://react.dev/reference/react/Suspense (Caveats; What activates a Suspense boundary) | 1 | 2026-12-12 |
 | 0.1-3 | Чем `function first<T>(arr: T[]): T \| undefined` лучше, чем `(arr: (string \| number)[]) => string \| number \| undefined`? | https://www.typescriptlang.org/docs/handbook/2/functions.html#generic-functions | 1 | 2026-12-11 |
-| 0.1-4 | Что будет, если свойство `variant` в типе props обязательное, а в деструктуризации у него есть значение по умолчанию? | https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#optional-properties, https://www.typescriptlang.org/docs/handbook/2/objects.html (Optional Properties) | 1 | 2026-12-11 |
-| 0.1-5 | Ответ с `Cache-Control: max-age=3600` пролежал в кэше браузера 2 часа. Что браузер сделает при следующем запросе и что ответит сервер, если файл не изменился? | https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching (Freshness; Validation) | 1 | 2026-12-11 |
+| 0.1-4 | Что будет, если свойство `variant` в типе props обязательное, а в деструктуризации у него есть значение по умолчанию? | https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#optional-properties, https://www.typescriptlang.org/docs/handbook/2/objects.html (Optional Properties) | 2 | 2026-12-14 |
+| 0.1-5 | Ответ с `Cache-Control: max-age=3600` пролежал в кэше браузера 2 часа. Что браузер сделает при следующем запросе и что ответит сервер, если файл не изменился? | https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching (Freshness; Validation) | 2 | 2026-12-14 |
 | 0.1-6 | Чем опасен `Cache-Control: public` на странице с личными данными, если перед сервером стоит CDN? Что поставить вместо? | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control (public, private); https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching (Types of caches) | 1 | 2026-12-11 |
-| 0.1-7 | От чего защищает каждый атрибут cookie сессии: `HttpOnly`, `Secure`, `SameSite=Lax`? | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie | 1 | 2026-12-11 |
+| 0.1-7 | От чего защищает каждый атрибут cookie сессии: `HttpOnly`, `Secure`, `SameSite=Lax`? | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie | 1 | 2026-12-12 |
+| 0.2-1 | Почему промис, созданный прямо в теле клиентского компонента и переданный в `use`, даёт бесконечный fallback? Откуда брать стабильный промис? | https://react.dev/reference/react/use (Caveats; Caching Promises for Client Components); `gs/06-fetching-data.mdx` (Streaming data with the `use` API) | 1 | 2026-12-12 |
+| 0.2-2 | Компонент под `<Suspense>` уже показан и снова приостановился. Что увидит пользователь при обычном `setState` и при `setState` внутри `startTransition`? | https://react.dev/reference/react/Suspense (Caveats; Preventing already revealed content from hiding); https://react.dev/reference/react/startTransition | 1 | 2026-12-12 |
+| 0.2-3 | Чем `next dev` отличается от `next build && next start`? Почему `throw` в статической странице в `dev` роняет только запрос, а в продакшене — сборку? | `app/guides/building.md` (What `next build` does); `app/api-reference/cli/next.md`; `app/api-reference/functions/fetch.md` (auto no cache) | 1 | 2026-12-12 |
+| 0.2-4 | Зачем в проекте `AGENTS.md` и где лежит документация под установленную версию Next.js? Чем она лучше сайта nextjs.org? | `app/guides/ai-agents.md` (Version-matched documentation) | 1 | 2026-12-12 |
+| 0.2-5 | На странице 50 ссылок на `/posts/[slug]`, включён `partialPrefetching`. Сколько предзагрузок сделает Next.js и что придёт только после клика? | `app/api-reference/config/next-config-js/partialPrefetching.md`; `app/glossary.md` (App Shell) | 1 | 2026-12-12 |
+| 0.2-6 | Чем страница в App Router отличается от страницы в Pages Router: где выполняется код компонентов, как загружаются данные, сколько JS уходит в браузер? | `app/guides/migrating/app-router-migration.md` (Step 4, Step 6); `app/getting-started/server-and-client-components.md` | 1 | 2026-12-12 |
 
 ## Решения по проектам
 
 | Дата | Проект | Решение | Почему | Альтернативы |
 |---|---|---|---|---|
+| 2026-12-11 | все проекты курса | App Router | Server Components: меньше JS в браузере, данные загружаются прямо в компонентах, секреты остаются на сервере, вложенные layout, стриминг; на нём построена вся программа | Pages Router — проще модель (всё клиентское, данные через `getServerSideProps`/`getStaticProps`), но весь код страницы уходит в браузер |
+| 2026-12-11 | все проекты курса | Turbopack (по умолчанию) | быстрее: кэш вплоть до функций с сохранением на диск, ленивая сборка в `dev`; для нового проекта ограничения не мешают | webpack — только если нужны плагины webpack, своя функция `webpack()` в конфиге или редкие старые функции (`--webpack`) |
+| 2026-12-11 | все проекты курса | ESLint + `eslint-config-next` (умолчание `create-next-app`) | полный набор правил Next (`no-html-link-for-pages`, `google-font-display` и др.), экосистема плагинов, чаще встречается в существующих проектах; сначала ученик выбрал Biome, затем передумал | Biome — линт и форматирование одним инструментом, но в домене `next` меньше правил и нет плагинов ESLint |
 
 ## Изменения программы
 
 Что поменяли в `course/syllabus.md` и почему.
 
+- **2026-12-11** — урок 0.2: перед `create-next-app` добавлен `mkdir labs` — без папки `labs` CLI
+  16.5.1 падает с «The application path is not writable» (проверяет права родительской папки).
+- **2026-12-11** — «Как читать ссылки»: документация 16.5.1 в `node_modules` устроена иначе, чем
+  canary, — пути без номеров и с `.md` (`app/getting-started/installation.md`); добавлено соответствие.
+
 ## Журнал сессий
 
 Новые записи сверху, 3–5 строк: что сделали, что далось трудно, открытые вопросы.
+
+- **2026-12-11** — урок 0.2: повторение 5 карточек (2 верно, 2 частично, 1 неверно — cookies). Вне
+  плана по вопросам ученика: `use` и стабильные промисы, `startTransition`, `HttpOnly`/`SameSite`.
+  Создана `labs/playground` (Next 16.5.1, Cache Components включены по умолчанию); предсказания «`/`
+  статическая» и «`throw` уронит сборку» совпали; разобраны сгенерированные файлы, dev overlay,
+  `AGENTS.md`; добавлен `.mcp.json` с `next-devtools-mcp` (проверить в новой сессии). Решения: App
+  Router, Turbopack, ESLint. Трудно: App Shell при `partialPrefetching`, связно объяснить итог урока
+  (ответ на выходе — одной строкой). Договорились: поиск по документации делает Claude.
 
 - **2026-12-10** — урок 0.1: цель — собеседование, 3–5 сессий в неделю по 60–90 минут; диагностика по
   7 областям, профиль и договорённости заполнены, добавлена договорённость о карточках в формате

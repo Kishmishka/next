@@ -68,7 +68,8 @@
 course/syllabus.md           программа
 course/methodology.md        методика и её источники
 PROGRESS.md                  прогресс, очередь повторения, решения, журнал
-labs/playground/             песочница (появится на уроке 0.2)
+labs/playground/             песочница (с урока 0.2)
+.mcp.json                    next-devtools-mcp: ошибки и маршруты запущенного приложения для Claude
 apps/devlog/                 проект 1 (с урока 1.1)
 apps/tracker/                проект 2 (с урока 5.1)
 ```

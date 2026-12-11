@@ -9,10 +9,12 @@
 
 ## Как читать ссылки на документацию
 
-Пути даны от корня документации. Он один и тот же в трёх местах:
+Пути даны от корня документации. Документация лежит в трёх местах:
 
-- `apps/<проект>/node_modules/next/dist/docs/` — документация установленной версии (главный источник);
-- `D:\next.js-canary\next.js-canary\docs\` — локальная копия canary;
+- `<приложение>/node_modules/next/dist/docs/` — документация установленной версии (главный источник).
+  В 16.5.1 пути в ней без номеров и с расширением `.md`: `gs/01-installation.mdx` →
+  `app/getting-started/installation.md`, `guides/mcp.mdx` → `app/guides/mcp.md`;
+- `D:\next.js-canary\next.js-canary\docs\` — локальная копия canary, пути как в программе;
 - https://nextjs.org/docs — сайт: `01-app/01-getting-started/08-caching.mdx` →
   `https://nextjs.org/docs/app/getting-started/caching` (номера и `.mdx` отбрасываются).
 
@@ -74,7 +76,8 @@
 
 - **Результат:** создаю приложение через `create-next-app`, понимаю каждый сгенерированный файл,
   запускаю `dev`, `build`, `start`; знаю, где документация под мою версию Next.js.
-- **В проекте:** `labs/playground` через `npx create-next-app@latest labs/playground --yes`. Разбираем
+- **В проекте:** `labs/playground` через `mkdir labs` и `npx create-next-app@latest labs/playground --yes`
+  (без папки `labs` CLI падает с ошибкой «The application path is not writable»). Разбираем
   `package.json`, `next.config.ts`, `app/layout.tsx`, `app/page.tsx`, `AGENTS.md` и
   `node_modules/next/dist/docs/`. Смотрим dev overlay. Подключаем `next-devtools-mcp`, чтобы Claude
   видел ошибки запущенного приложения.
